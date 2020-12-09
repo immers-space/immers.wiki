@@ -2,7 +2,7 @@ In Immers Space, each immer serves as both an OAuth2 authorization server and an
 
 It can get pretty mind bending, so here's an explainer of the flow, which currently uses the implicit grant pattern.
 
-** At home **
+**At home**
 
 1. User arrives in a room
 1. Redirected to the immer authorization endpoint (`/auth/authorize?`) to request access token with `redirect_uri` set to return to room and the immer's `client_id`
@@ -13,7 +13,7 @@ It can get pretty mind bending, so here's an explainer of the flow, which curren
 1. Authorization granted automatically because client and server are the same
 1. Redirect to `redirect_uri` to return to room with access token
 
-** Abroad **
+**Abroad**
 
 1. Arrive in a room in destination immer
 1. Redirected to the destination immer authorization endpoint (`destination.com/auth/authorize`) to request access token, with `redirect_uri` set to return to room and the destination immer's `client_id`
