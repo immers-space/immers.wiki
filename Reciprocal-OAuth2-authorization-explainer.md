@@ -5,7 +5,7 @@ It can get pretty mind bending, so here's an explainer of the flow, which curren
 **At home**
 
 1. User arrives in a room
-1. Redirected to the immer authorization endpoint (`/auth/authorize?`) to request access token with `redirect_uri` set to return to room and the immer's `client_id`
+1. Redirected to the immer authorization endpoint (`/auth/authorize`) to request access token with `redirect_uri` set to return to room and the immer's `client_id`
 1. Redirect interrupted with a redirect to immer login ('/auth/login`)
 1. User enters their Immers Space handle
 1. Recognized as local account, prompt for password
