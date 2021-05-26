@@ -5,23 +5,22 @@ It can get pretty mind bending, so here's an explainer of the flow, which curren
 **At home**
 
 1. User arrives in a room
-1. Redirected to the immer authorization endpoint (`/auth/authorize`) to request access token with `redirect_uri` set to return to room and the immer's `client_id`
-1. Redirect interrupted with a redirect to immer login (`/auth/login`)
+1. Login popup points to immer authorization endpoint (`/auth/authorize`) to request access token with `redirect_uri` set to return to room and the immer's `client_id`
+1. Request redirected to immer login (`/auth/login`)
 1. User enters their Immers Space handle
 1. Recognized as local account, prompt for password
-1. Resume redirect to authorization endpoint (`/auth/authorize`)
+1. Return to authorization endpoint (`/auth/authorize`)
 1. Authorization granted automatically because client and server are the same
 1. Redirect to `redirect_uri` to return to room with access token
 
 **Abroad**
 
 1. User arrives in a room in destination immer
-1. Redirected to the destination immer authorization endpoint (`destination.com/auth/authorize`) to request access token, with `redirect_uri` set to return to room and the destination immer's `client_id`
-1. Redirect interrupted with a redirect to destination immer login (`destination.com/auth/login`)
+1. Login popup points to destination immer authorization endpoint (`destination.com/auth/authorize`) to request access token, with `redirect_uri` set to return to room and the destination immer's `client_id`
+1. Redirected to destination immer login (`destination.com/auth/login`)
 1. User enters their Immers Space handle
 1. Recognized as remote account, redirect to home immer authorization endpoint (`home.com/auth/authorize`) with original `redirect_uri` and the destination immer's `client_id`
 1. Redirect interrupted with redirect to home immer login (`home.com/auth/login`)
-1. User enters their Immers Space handle
 1. Recognized as local account, prompt for password
 1. Resume redirect to home immer authorization endpoint (`home.com/auth/authorize`)
 1. Authorization grant dialog for destination immer to access account
